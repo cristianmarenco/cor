@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sobre con carta y efectos</title>
+<style>
+  body {
+    margin: 0; 
+    height: 100vh; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    background: #fff0f6;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  .envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #c62828;
+    border-radius: 10px 10px 30px 30px;
+    box-shadow: 0 10px 30px rgba(198,40,40,0.6);
+    cursor: pointer;
+    overflow: visible;
+  }
+  .envelope::before {
+    content: "";
+    position: absolute;
+    top: -70px;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-bottom: 70px solid #c62828;
+    border-radius: 15px 15px 0 0;
+    transform-origin: bottom center;
+    transition: transform 1s ease;
+    z-index: 2;
+  }
+  .envelope.open::before {
+    transform: rotateX(180deg);
+  }
+  .letter {
+    position: absolute;
+    top: 80px;
+    left: 10px;
+    right: 10px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.5s ease, transform 1.5s ease;
+    z-index: 1;
+  }
+  .envelope.open .letter {
+    opacity: 1;
+    transform: translateY(0);
+    z-index: 5;
+  }
+  .message {
+    font-size: 1.2em;
+    color: #333;
+    text-align: center;
+    font-weight: 600;
+  }
+  .letter img {
+    margin-top: 10px;
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    animation: fadeIn 2s ease-in-out;
+  }
+
+  /* Corazones flotando */
+  .heart {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    background: red;
+    transform-origin: center;
+    animation: floatUp linear infinite;
+    clip-path: polygon(50% 0%, 61% 17%, 78% 17%, 85% 27%, 85% 40%, 75% 57%, 50% 75%, 25% 57%, 15% 40%, 15% 27%, 22% 17%, 39% 17%);
+  }
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) scale(1) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-600px) scale(1.2) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* Mariposas volando */
+  .butterfly {
+    position: fixed;
+    width: 40px;
+    height: 40px;
+    background: url('https://i.ibb.co/7V8MGHZ/butterfly.png') no-repeat center;
+    background-size: contain;
+    animation: flyAround 15s linear infinite;
+  }
+  @keyframes flyAround {
+    0% { transform: translate(0,0) rotate(0deg);}
+    25% { transform: translate(200px,100px) rotate(45deg);}
+    50% { transform: translate(400px,0) rotate(0deg);}
+    75% { transform: translate(200px,-100px) rotate(-45deg);}
+    100% { transform: translate(0,0) rotate(0deg);}
+  }
+
+  /* Juegos pirotécnicos */
+  .firework {
+    position: fixed;
+    width: 150px;
+    height: 150px;
+    pointer-events: none;
+  }
+  .firework.top {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: fireworkBurst 2s ease infinite;
+  }
+  .firework.bottom {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: fireworkBurst 2s ease infinite 1s;
+  }
+
+  @keyframes fireworkBurst {
+    0%, 100% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes fadeIn {
+    0% { opacity: 0; transform: scale(0.95);}
+    100% { opacity: 1; transform: scale(1);}
+  }
+</style>
+</head>
+<body>
+
+<div class="envelope" id="envelope">
+  <div class="letter">
+    <div class="message">El hecho de que existas<br>alegra mi vida 💖</div>
+    <img src="0b2ab672-7280-4808-a84a-3bb4e4505bb2.jpg" alt="Foto especial" />
+  </div>
+</div>
+
+<!-- Corazones flotando -->
+<script>
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.bottom = '-20px';
+    heart.style.animationDuration = 4000 + Math.random() * 3000 + 'ms';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }
+  setInterval(createHeart, 300);
+
+  // Añadir varias mariposas
+  for (let i = 0; i < 6; i++) {
+    const butterfly = document.createElement('div');
+    butterfly.classList.add('butterfly');
+    butterfly.style.top = Math.random() * window.innerHeight + 'px';
+    butterfly.style.left = Math.random() * window.innerWidth + 'px';
+    butterfly.style.animationDelay = (i * 2) + 's';
+    document.body.appendChild(butterfly);
+  }
+
+  // Abrir el sobre al hacer click
+  const envelope = document.getElementById('envelope');
+  envelope.addEventListener('click', () => {
+    envelope.classList.toggle('open');
+  });
+
+  // Agregar fuegos artificiales arriba y abajo
+  function createFirework(positionClass) {
+    const firework = document.createElement('div');
+    firework.classList.add('firework', positionClass);
+    firework.innerHTML = `
+      <svg viewBox="0 0 100 100" width="150" height="150" fill="none" stroke="#e91e63" stroke-width="2">
+        <circle cx="50" cy="50" r="20" stroke-opacity="0.7" />
+        <line x1="50" y1="30" x2="50" y2="10" />
+        <line x1="50" y1="70" x2="50" y2="90" />
+        <line x1="30" y1="50" x2="10" y2="50" />
+        <line x1="70" y1="50" x2="90" y2="50" />
+        <line x1="35" y1="35" x2="15" y2="15" />
+        <line x1="65" y1="35" x2="85" y2="15" />
+        <line x1="35" y1="65" x2="15" y2="85" />
+        <line x1="65" y1="65" x2="85" y2="85" />
+      </svg>
+    `;
+    document.body.appendChild(firework);
+  }
+  createFirework('top');
+  createFirework('bottom');
+</script>
+
+</body>
+</html>
